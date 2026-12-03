@@ -1,3 +1,5 @@
 {
-  "rewrites": [{ "source": "/", "destination": "/crossword.html" }]
+  "functions": {
+    "api/generate.py": { "maxDuration": 30, "includeFiles": "*.py" }
+  }
 }
