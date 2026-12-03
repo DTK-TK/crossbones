@@ -140,7 +140,7 @@ Implement the four new modules (`placer.py`, `verifier.py`, `renderer.py`, `cros
     - Test: empty repo → exit 0 with "no symbols" message
     - _Requirements: 1.2, 1.3, 1.4_
 
-- [ ] 13. Final checkpoint — all tests pass
+- [x] 13. Final checkpoint — all tests pass
   - Run `python -m unittest discover tests` and confirm zero failures before marking this task complete.
   - Ensure all tests pass, ask the user if questions arise.
 
