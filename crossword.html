@@ -39,31 +39,6 @@ h3{margin:16px 0 4px;color:#b3121b;letter-spacing:4px;text-transform:uppercase;
  max-height:75vh;overflow:auto;padding-right:8px}
 .col{min-width:0}
 @media(max-width:900px){.clues{grid-template-columns:1fr;max-height:none}}
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
- background:radial-gradient(600px 300px at 20% 10%,#b3121b22,transparent 70%),
- radial-gradient(500px 300px at 85% 30%,#5a1a6a22,transparent 70%);animation:drift 14s ease-in-out infinite alternate}
-@keyframes drift{from{transform:translate(0,0)}to{transform:translate(30px,20px)}}
-h1{animation:flicker 5s infinite}
-@keyframes flicker{0%,92%,100%{opacity:1}93%{opacity:.55}95%{opacity:1}97%{opacity:.7}}
-.pipe{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 16px}
-.pipe span{display:flex;flex-direction:column;padding:8px 14px;border:1px solid #3b1a1a;background:#120a0a;
- letter-spacing:3px;font-size:12px;color:#e8dfc8}
-.pipe small{letter-spacing:1px;color:#9a8f78;font-size:10px;text-transform:none;margin-top:2px}
-.pipe i{color:#b3121b;font-style:normal}
-.pipe span.v{border-color:#3b6b3b;color:#9fbf8a;box-shadow:0 0 12px #3b6b3b55}
-#stats{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 12px}
-.chip{padding:4px 10px;background:#1a0809;border:1px solid #3b1a1a;font-size:12px;letter-spacing:1px;color:#c9b99a}
-.chip b{color:#e8dfc8;font-size:15px;margin-right:4px}
-td.on input{transition:background .2s,transform .1s}
-td.on input:hover{background:#f4ead2}
-td.on input.good{animation:pop .35s}
-@keyframes pop{50%{transform:scale(1.18)}}
-.clue{background:#0f0809;margin:0 0 6px;border:1px solid #241214}
-.clue:hover{transform:translateX(3px);transition:transform .15s}
-body.win #gridbox{animation:glow 1.6s ease-in-out infinite alternate}
-@keyframes glow{from{box-shadow:0 0 18px #3b6b3b66,inset 0 0 20px #000}to{box-shadow:0 0 42px #9fbf8aaa,inset 0 0 20px #000}}
-::-webkit-scrollbar{width:10px}::-webkit-scrollbar-thumb{background:#3b1a1a;border-radius:5px}
-.foot{margin:28px 0 8px;color:#6f6552;font-size:12px;letter-spacing:1px;border-top:1px solid #241214;padding-top:10px}
 .report{margin:28px 0 0;padding:16px;background:linear-gradient(160deg,#150a0b,#0c0707);
  border:1px solid #3b1a1a;box-shadow:0 0 24px #b3121b22}
 .report h3{margin-top:0}
@@ -85,11 +60,6 @@ h1 svg{-webkit-text-fill-color:initial}
 </style></head><body>
 <h1><svg width="56" height="56" viewBox="0 0 64 64"><g fill="#e8dfc8"><g transform="rotate(45 32 32)"><rect x="6" y="28" width="52" height="8" rx="4"/><circle cx="8" cy="26" r="6"/><circle cx="8" cy="38" r="6"/><circle cx="56" cy="26" r="6"/><circle cx="56" cy="38" r="6"/></g><g transform="rotate(-45 32 32)"><rect x="6" y="28" width="52" height="8" rx="4"/><circle cx="8" cy="26" r="6"/><circle cx="8" cy="38" r="6"/><circle cx="56" cy="26" r="6"/><circle cx="56" cy="38" r="6"/></g></g></svg>Crossbones</h1>
 <div class="sub">Dig up the code. Every answer is a verified symbol. Nothing here is a ghost.</div>
-<div class="pipe"><span>EXTRACT<small>ast, real symbols</small></span><i>&rarr;</i>
-<span>PLACE<small>greedy crossword</small></span><i>&rarr;</i>
-<span>CLUE<small>LLM, cached</small></span><i>&rarr;</i>
-<span class="v">VERIFY<small>nothing invented</small></span></div>
-<div id="stats"></div>
 <button onclick="check()">Judge</button>
 <button onclick="revealWord()">Exhume word</button>
 <button onclick="revealAll()">Dig up all</button>
@@ -261,4 +231,4 @@ function fakeDemo(){
 }
 buildReport();
 updateProgress();
-</script><div class="foot">Built with Kiro for Kiroween 2026. Every answer is checked against the repo before you see it.</div></body></html>
+</script></body></html>
