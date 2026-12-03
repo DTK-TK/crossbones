@@ -2,27 +2,44 @@
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Crossbones</title>
 <style>
-body{margin:0;min-height:100vh;display:grid;place-items:center;font-family:Georgia,serif;color:#d9d0bb;
- background:radial-gradient(ellipse at 50% -10%,#3a0a0e 0%,#0a0708 60%,#000 100%)}
-main{max-width:640px;padding:24px;text-align:center}
-h1{font-size:48px;letter-spacing:8px;text-transform:uppercase;color:#e8dfc8;text-shadow:0 0 14px #b3121b;margin:0 0 8px}
-p{color:#9a8f78;font-style:italic;margin:0 0 24px}
-input{width:100%;box-sizing:border-box;padding:14px;background:#0f0b0b;border:1px solid #3b1a1a;color:#e8dfc8;font-size:16px}
-button{margin-top:12px;padding:12px 22px;background:#b3121b;border:0;color:#fff;letter-spacing:2px;text-transform:uppercase;cursor:pointer}
-a{color:#ff6b6b}.small{font-size:13px;margin-top:20px}
-.ex{margin-top:14px;font-size:14px;color:#9a8f78}
+:root{--bone:#e9e2cc;--lab:#070b08;--seam:#2c4a2f;--volt:#7dff4f;--volt2:#4fae2f;--muted:#8d9a86;--thread:#a8946a}
+body{margin:0;min-height:100vh;display:grid;place-items:center;font-family:Georgia,serif;color:var(--bone);
+ background:radial-gradient(ellipse at 50% -20%,#16341a 0%,#08110a 45%,#030504 100%)}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
- background:radial-gradient(600px 300px at 20% 10%,#b3121b22,transparent 70%),
- radial-gradient(500px 300px at 85% 30%,#5a1a6a22,transparent 70%);animation:drift 14s ease-in-out infinite alternate}
-@keyframes drift{from{transform:translate(0,0)}to{transform:translate(30px,20px)}}
-h1{animation:flicker 3s infinite}
-@keyframes flicker{0%,88%,100%{opacity:1;text-shadow:0 0 14px #b3121b}89%{opacity:.15;text-shadow:none}91%{opacity:1;text-shadow:0 0 22px #ff2a2a}93%{opacity:.3;text-shadow:none}95%{opacity:.9}96%{opacity:.1;text-shadow:none}98%{opacity:1;text-shadow:0 0 18px #b3121b}}
+ background:repeating-linear-gradient(0deg,#ffffff05 0 1px,transparent 1px 3px),
+ radial-gradient(600px 300px at 20% 10%,#4fae2f22,transparent 70%),
+ radial-gradient(500px 300px at 85% 30%,#3a6bff18,transparent 70%)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:#d8ffcc;opacity:0;animation:strike 6s infinite}
+@keyframes strike{0%,85%,100%{opacity:0}86%{opacity:.08}88%{opacity:0}90%{opacity:.05}91%{opacity:0}}
+main{max-width:640px;padding:28px 24px;text-align:center;position:relative}
+h1{font-size:52px;letter-spacing:10px;text-transform:uppercase;color:var(--bone);margin:0 0 10px;
+ text-shadow:0 0 14px var(--volt2);animation:jolt 6s infinite}
+@keyframes jolt{0%,84%,100%{opacity:1;color:var(--bone);text-shadow:0 0 14px var(--volt2)}
+ 85%{opacity:.1;text-shadow:none}86%{opacity:1;color:#f6fff0;text-shadow:0 0 8px #fff,0 0 30px var(--volt),0 0 60px var(--volt2)}
+ 88%{opacity:.2;text-shadow:none}90%{opacity:1;color:#f6fff0;text-shadow:0 0 6px #fff,0 0 40px var(--volt)}
+ 93%{opacity:.6;text-shadow:0 0 10px var(--volt2)}95%{opacity:1;color:var(--bone);text-shadow:0 0 14px var(--volt2)}}
+.seam{height:10px;margin:0 auto 18px;width:70%;
+ background:linear-gradient(var(--thread),var(--thread)) center/100% 2px no-repeat,
+ repeating-linear-gradient(90deg,transparent 0 10px,var(--thread) 10px 12px,transparent 12px 22px)}
+p{color:var(--muted);font-style:italic;margin:0 0 24px}
+input{width:100%;box-sizing:border-box;padding:14px;background:#0a120b;border:1px dashed var(--thread);
+ color:var(--bone);font-size:16px;font-family:'Courier New',monospace}
+input:focus{outline:none;border:1px solid var(--volt);box-shadow:0 0 14px #7dff4f55}
+button{margin-top:14px;padding:12px 26px;background:var(--volt2);border:0;color:#061006;font-weight:bold;
+ letter-spacing:3px;text-transform:uppercase;cursor:pointer;font-family:Georgia,serif;transition:all .15s}
+button:hover{background:var(--volt);box-shadow:0 0 22px var(--volt)}
+button:disabled{opacity:.7;cursor:wait;animation:charge 1s infinite alternate}
+@keyframes charge{from{box-shadow:0 0 6px var(--volt2)}to{box-shadow:0 0 28px var(--volt)}}
+a{color:var(--volt)}.small{font-size:13px;margin-top:22px}
+.ex{margin-top:16px;font-size:14px;color:var(--muted)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style></head><body><main>
 <h1>Crossbones</h1>
-<p>Paste a public Python repo. Get a crossword where every answer is a verified real symbol.</p>
+<div class="seam"></div>
+<p>Feed it a public Python repo. It stitches the code into a crossword, and every answer is a real symbol.</p>
 <form action="/api/generate" method="get">
  <input name="repo" placeholder="https://github.com/pallets/click" required>
- <button>Dig it up</button>
+ <button>Bring it to life</button>
 </form>
 <div class="ex">
  Try one:
@@ -37,7 +54,7 @@ document.querySelectorAll('.ex a').forEach(a=>a.addEventListener('click',e=>{
   e.preventDefault();box.value=a.dataset.r;document.querySelector('form').requestSubmit();
 }));
 document.querySelector('form').addEventListener('submit',()=>{
-  const b=document.querySelector('button');b.textContent='Digging...';b.disabled=true;
+  const b=document.querySelector('button');b.textContent='Charging...';b.disabled=true;
 });
 </script>
 </main></body></html>

@@ -1,82 +1,95 @@
 <!doctype html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Crossbones</title>
 <style>
-body{font-family:Georgia,'Times New Roman',serif;margin:20px;min-height:100vh;color:#d9d0bb;
- background:radial-gradient(ellipse at 50% -10%,#3a0a0e 0%,#0a0708 60%,#000 100%)}
-h1{margin:0;display:flex;align-items:center;gap:14px;font-size:42px;color:#e8dfc8;
- letter-spacing:6px;text-transform:uppercase;text-shadow:0 0 14px #b3121b,0 2px 0 #000}
-h1 svg{filter:drop-shadow(0 0 6px #b3121b)}
-.sub{color:#9a8f78;margin:6px 0 18px;font-style:italic;letter-spacing:1px;
- border-left:3px solid #b3121b;padding-left:10px}
+:root{--bone:#e9e2cc;--bone2:#cfc5a8;--ink:#14110c;--lab:#070b08;--panel:#0c140e;--seam:#2c4a2f;
+ --volt:#7dff4f;--volt2:#4fae2f;--muted:#8d9a86;--thread:#a8946a;--bad:#e0524a}
+body{font-family:Georgia,'Times New Roman',serif;margin:0;padding:22px;min-height:100vh;color:var(--bone);
+ background:radial-gradient(ellipse at 50% -20%,#16341a 0%,#08110a 45%,#030504 100%);
+ background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+ background:repeating-linear-gradient(0deg,#ffffff05 0 1px,transparent 1px 3px)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:#d8ffcc;opacity:0;
+ animation:strike 9s infinite}
+@keyframes strike{0%,91%,100%{opacity:0}92%{opacity:.07}93%{opacity:0}94%{opacity:.04}95%{opacity:0}}
+h1{margin:0;display:flex;align-items:center;gap:14px;font-size:44px;color:var(--bone);
+ letter-spacing:8px;text-transform:uppercase;text-shadow:0 0 14px var(--volt2),0 2px 0 #000;
+ animation:jolt 6s infinite}
+h1 svg{filter:drop-shadow(0 0 6px var(--volt2))}
+@keyframes jolt{0%,84%,100%{opacity:1;text-shadow:0 0 14px var(--volt2),0 2px 0 #000}
+ 85%{opacity:.15;text-shadow:none}86%{opacity:1;color:#f6fff0;text-shadow:0 0 8px #fff,0 0 30px var(--volt),0 0 60px var(--volt2)}
+ 88%{opacity:.25;text-shadow:none}90%{opacity:1;color:#f6fff0;text-shadow:0 0 6px #fff,0 0 40px var(--volt)}
+ 93%{opacity:.7}95%{opacity:1;color:var(--bone);text-shadow:0 0 14px var(--volt2),0 2px 0 #000}}
+.sub{color:var(--muted);margin:8px 0 20px;font-style:italic;letter-spacing:1px;
+ border-left:3px solid var(--volt2);padding-left:10px}
 .wrap{display:flex;gap:32px;flex-wrap:wrap;align-items:flex-start}
-#gridbox{overflow:auto;max-width:100%;padding:12px;background:#0f0b0b;
- border:2px solid #3b1a1a;border-radius:4px;box-shadow:0 0 24px #b3121b44,inset 0 0 20px #000}
+#gridbox{overflow:auto;max-width:100%;padding:14px;background:var(--panel);position:relative;
+ border:1px solid var(--seam);outline:1px dashed var(--thread);outline-offset:-7px;
+ box-shadow:0 0 28px #4fae2f33,inset 0 0 24px #000}
 table{border-collapse:collapse}
 td{width:30px;height:30px;padding:0;position:relative}
-td.on input{width:100%;height:100%;box-sizing:border-box;border:1px solid #5a4a3a;text-align:center;
- font:bold 16px 'Courier New',monospace;padding:0;background:#e8dfc8;color:#1a1210;text-transform:uppercase}
-td.on input.hl{background:#d9b98a}
-td.on input.good{background:#9fbf8a}
-td.on input.bad{background:#d65a5a;color:#fff}
-td.on input:focus{outline:2px solid #b3121b;background:#f4ead2}
-.n{position:absolute;top:0;left:2px;font-size:9px;color:#6a1016;font-weight:bold;pointer-events:none}
-.clue{padding:5px 8px;cursor:pointer;border-radius:2px;border-left:2px solid transparent}
-.clue:hover,.clue.sel{background:#2a0e11;border-left-color:#b3121b}
-.origin{color:#c9473f;font-family:'Courier New',monospace;font-size:12px;margin-top:2px}
-button{margin:0 6px 12px 0;padding:7px 14px;border:1px solid #b3121b;border-radius:2px;
- background:#1a0809;color:#e8dfc8;font-family:Georgia,serif;letter-spacing:1px;
- text-transform:uppercase;font-size:12px;cursor:pointer}
-button:hover{background:#b3121b;color:#fff;box-shadow:0 0 10px #b3121b}
-h3{margin:16px 0 4px;color:#b3121b;letter-spacing:4px;text-transform:uppercase;
- border-bottom:1px solid #3b1a1a;padding-bottom:4px}
-.banner{margin:0 0 12px;padding:10px 14px;border-left:3px solid #b3121b;background:#1a0809;min-height:22px;font-size:17px}
-.badge{display:inline-block;margin:0 0 12px;padding:4px 10px;border:1px solid #3b6b3b;color:#9fbf8a;font-size:12px;letter-spacing:1px;text-transform:uppercase}
-#progress{color:#9a8f78;margin:0 0 8px;font-size:13px}
-@media(max-width:700px){td{width:24px;height:24px}td.on input{font-size:13px}}
+td.on input{width:100%;height:100%;box-sizing:border-box;border:1px solid #6b6048;text-align:center;
+ font:bold 16px 'Courier New',monospace;padding:0;background:var(--bone);color:var(--ink);text-transform:uppercase;
+ transition:background .2s,transform .1s,box-shadow .2s}
+td.on input:hover{background:#f4eedb}
+td.on input.hl{background:#c8e3a8}
+td.on input.good{background:#8fe36a;color:#0b1a07;animation:pop .35s}
+td.on input.bad{background:var(--bad);color:#fff}
+td.on input:focus{outline:2px solid var(--volt);background:#f6fff0;box-shadow:0 0 10px var(--volt)}
+@keyframes pop{50%{transform:scale(1.18);box-shadow:0 0 14px var(--volt)}}
+.n{position:absolute;top:0;left:2px;font-size:9px;color:#2f5a1e;font-weight:bold;pointer-events:none}
 .clues{display:grid;grid-template-columns:1fr 1fr;gap:24px;flex:1 1 640px;max-width:1000px;
  max-height:75vh;overflow:auto;padding-right:8px}
 .col{min-width:0}
 @media(max-width:900px){.clues{grid-template-columns:1fr;max-height:none}}
-.report{margin:28px 0 0;padding:16px;background:linear-gradient(160deg,#150a0b,#0c0707);
- border:1px solid #3b1a1a;box-shadow:0 0 24px #b3121b22}
+@media(max-width:700px){td{width:24px;height:24px}td.on input{font-size:13px}}
+.clue{padding:6px 10px;margin:0 0 6px;cursor:pointer;background:#0a110b;border:1px solid #1a2a1c;
+ border-left:3px solid transparent;transition:transform .15s,background .15s}
+.clue:hover,.clue.sel{background:#112514;border-left-color:var(--volt);transform:translateX(3px)}
+.clue b{color:var(--volt)}
+.origin{color:var(--volt);font-family:'Courier New',monospace;font-size:12px;margin-top:3px;opacity:.85}
+button{margin:0 6px 12px 0;padding:8px 14px;border:1px solid var(--volt2);
+ background:#0b170d;color:var(--bone);font-family:Georgia,serif;letter-spacing:1.5px;
+ text-transform:uppercase;font-size:12px;cursor:pointer;transition:all .15s}
+button:hover{background:var(--volt2);color:#061006;box-shadow:0 0 14px var(--volt)}
+h3{margin:16px 0 6px;color:var(--volt);letter-spacing:5px;text-transform:uppercase;font-size:15px;
+ padding-bottom:6px;border-bottom:2px dashed var(--thread)}
+.banner{margin:0 0 12px;padding:10px 14px;border-left:3px solid var(--volt);background:#0b170d;min-height:22px;font-size:17px}
+.badge{display:inline-block;margin:0 0 12px;padding:4px 10px;border:1px solid var(--volt2);color:var(--volt);
+ font-size:12px;letter-spacing:1px;text-transform:uppercase;box-shadow:0 0 10px #4fae2f44}
+#progress{color:var(--muted);margin:0 0 8px;font-size:13px}
+.pipe{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 16px}
+.pipe span{display:flex;flex-direction:column;padding:8px 14px;border:1px dashed var(--thread);background:#0a120b;
+ letter-spacing:3px;font-size:12px;color:var(--bone)}
+.pipe small{letter-spacing:1px;color:var(--muted);font-size:10px;text-transform:none;margin-top:2px}
+.pipe i{color:var(--volt);font-style:normal;text-shadow:0 0 8px var(--volt)}
+.pipe span.v{border:1px solid var(--volt);color:var(--volt);box-shadow:0 0 14px #7dff4f55}
+#stats{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+.chip{padding:4px 10px;background:#0b170d;border:1px solid var(--seam);font-size:12px;letter-spacing:1px;color:var(--bone2)}
+.chip b{color:var(--volt);font-size:15px;margin-right:4px}
+body.win #gridbox{animation:glow 1.6s ease-in-out infinite alternate}
+@keyframes glow{from{box-shadow:0 0 18px #4fae2f66,inset 0 0 20px #000}to{box-shadow:0 0 48px #7dff4fbb,inset 0 0 20px #000}}
+.report{margin:28px 0 0;padding:18px;background:linear-gradient(160deg,#0c170e,#060a07);
+ border:1px solid var(--seam);outline:1px dashed var(--thread);outline-offset:-7px;box-shadow:0 0 24px #4fae2f22}
 .report h3{margin-top:0}
-.rnote{color:#9a8f78;font-size:12px;font-style:italic;margin:0 0 10px}
+.rnote{color:var(--muted);font-size:12px;font-style:italic;margin:0 0 10px}
 #rep{width:100%;border-collapse:collapse;font-size:13px}
-#rep th{text-align:left;color:#9a8f78;letter-spacing:2px;font-size:11px;text-transform:uppercase;
- padding:6px 10px;border-bottom:1px solid #3b1a1a}
-.report td{width:auto;height:auto;padding:6px 10px;position:static;border-bottom:1px solid #1d0e10}
-.report tr:hover td{background:#1a0b0d}
-.ok{color:#9fbf8a}.no{color:#ff6b6b;font-weight:bold}.na{color:#6f6552}
-.rname{font-family:'Courier New',monospace;color:#e8dfc8;letter-spacing:1px}
-.rorig{font-family:'Courier New',monospace;color:#c9473f;font-size:12px}
-tr.fake td{background:#2a0a0c;animation:shake .4s}
+#rep th{text-align:left;color:var(--muted);letter-spacing:2px;font-size:11px;text-transform:uppercase;
+ padding:6px 10px;border-bottom:1px solid var(--seam)}
+.report td{width:auto;height:auto;padding:6px 10px;position:static;border-bottom:1px solid #132015}
+.report tr:hover td{background:#0f1d11}
+.ok{color:var(--volt)}.no{color:#ff6b6b;font-weight:bold}.na{color:#5d6a58}
+.rname{font-family:'Courier New',monospace;color:var(--bone);letter-spacing:1px}
+.rorig{font-family:'Courier New',monospace;color:var(--volt);font-size:12px;opacity:.85}
+tr.fake td{background:#3a0d0b;animation:shake .4s}
 @keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 #verdict{margin:10px 0 0;min-height:20px;font-size:14px}
-h1{background:linear-gradient(90deg,#e8dfc8,#ff4a4a,#e8dfc8);-webkit-background-clip:text;
- background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none}
-h1 svg{-webkit-text-fill-color:initial}
-.pipe{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 16px}
-.pipe span{display:flex;flex-direction:column;padding:8px 14px;border:1px solid #3b1a1a;background:#120a0a;
- letter-spacing:3px;font-size:12px;color:#e8dfc8}
-.pipe small{letter-spacing:1px;color:#9a8f78;font-size:10px;text-transform:none;margin-top:2px}
-.pipe i{color:#b3121b;font-style:normal}
-.pipe span.v{border-color:#3b6b3b;color:#9fbf8a;box-shadow:0 0 12px #3b6b3b55}
-#stats{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 12px}
-.chip{padding:4px 10px;background:#1a0809;border:1px solid #3b1a1a;font-size:12px;letter-spacing:1px;color:#c9b99a}
-.chip b{color:#e8dfc8;font-size:15px;margin-right:4px}
-td.on input{transition:background .2s,transform .1s}
-td.on input:hover{background:#f4ead2}
-td.on input.good{animation:pop .35s}
-@keyframes pop{50%{transform:scale(1.18)}}
-.clue{background:#0f0809;margin:0 0 6px;border:1px solid #241214}
-.clue:hover{transform:translateX(3px);transition:transform .15s}
-body.win #gridbox{animation:glow 1.6s ease-in-out infinite alternate}
-@keyframes glow{from{box-shadow:0 0 18px #3b6b3b66,inset 0 0 20px #000}to{box-shadow:0 0 42px #9fbf8aaa,inset 0 0 20px #000}}
-::-webkit-scrollbar{width:10px}::-webkit-scrollbar-thumb{background:#3b1a1a;border-radius:5px}
-.foot{margin:28px 0 8px;color:#6f6552;font-size:12px;letter-spacing:1px;border-top:1px solid #241214;padding-top:10px}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-track{background:#060a07}
+::-webkit-scrollbar-thumb{background:var(--seam);border-radius:5px}
+.foot{margin:28px 0 8px;color:#5d6a58;font-size:12px;letter-spacing:1px;border-top:2px dashed #3a3424;padding-top:10px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style></head><body>
 <h1><svg width="56" height="56" viewBox="0 0 64 64"><g fill="#e8dfc8"><g transform="rotate(45 32 32)"><rect x="6" y="28" width="52" height="8" rx="4"/><circle cx="8" cy="26" r="6"/><circle cx="8" cy="38" r="6"/><circle cx="56" cy="26" r="6"/><circle cx="56" cy="38" r="6"/></g><g transform="rotate(-45 32 32)"><rect x="6" y="28" width="52" height="8" rx="4"/><circle cx="8" cy="26" r="6"/><circle cx="8" cy="38" r="6"/><circle cx="56" cy="26" r="6"/><circle cx="56" cy="38" r="6"/></g></g></svg>Crossbones</h1>
-<div class="sub">Dig up the code. Every answer is a verified symbol. Nothing here is a ghost.</div>
+<div class="sub">Stitched together from real code. Every answer is a verified symbol. Nothing here is invented.</div>
 <div class="pipe">
  <span>REPO<small>pallets/click</small></span><i>&rarr;</i>
  <span>SYMBOLS<small>static analysis</small></span><i>&rarr;</i>
