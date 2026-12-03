@@ -1,3 +1,4 @@
+import html
 import io
 import os
 import re
@@ -54,7 +55,8 @@ def build_page(repo_url):
     verifier.verify_grid(grid, entries, symbol_map, clue_map)
 
     out = os.path.join(tempfile.gettempdir(), "out.html")
-    html_export.write_html(grid, entries, clue_map, path=out)
+    html_export.write_html(grid, entries, clue_map, path=out,
+                           repo=f"{owner}/{name}", clue_source="docstring templates")
     with open(out, encoding="utf-8") as f:
         return f.read()
 
@@ -65,8 +67,9 @@ class handler(BaseHTTPRequestHandler):
         try:
             body, status = build_page(repo), 200
         except Exception as err:
-            body = f"<body style='background:#0a0708;color:#e8dfc8;font-family:Georgia;padding:40px'>" \
-                   f"<h2>Could not build the puzzle</h2><p>{err}</p><p><a style='color:#ff6b6b' href='/'>Back</a></p></body>"
+            body = f"<body style='background:#070b08;color:#e9e2cc;font-family:Georgia;padding:40px'>" \
+                   f"<h2 style='color:#7dff4f;letter-spacing:3px'>The creature would not wake</h2>" \
+                   f"<p>{html.escape(str(err))}</p><p><a style='color:#7dff4f' href='/'>Back to the lab</a></p></body>"
             status = 400
         data = body.encode("utf-8")
         self.send_response(status)
