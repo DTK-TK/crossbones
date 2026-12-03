@@ -38,9 +38,11 @@ python -m unittest discover tests
 ```
 
 ## How Kiro was used
-- **Steering** (`.kiro/steering/project.md`): stack rules, "answers must be real symbols", "don't rewrite extractor.py".
-- **Spec-driven development** (`.kiro/specs/crossbones-cli/`): requirements, design and tasks. Kiro built the placer and verifier (with their tests) from the task list, run in batches in Supervised mode.
-- Not used: hooks, custom agents, MCP, powers.
+- **Steering** (`.kiro/steering/`): stack rules, "answers must be real symbols", "don't rewrite extractor.py", and later product/tech/structure files if you added them.
+- **Spec-driven development** (`.kiro/specs/`): requirements, design and tasks. Kiro built the placer and verifier, plus their tests, from the task list, run in batches in Supervised mode.
+- **Hooks** (`.kiro/hooks/run-tests-on-save.json`): a save-triggered hook that runs the unittest suite when `placer.py` or `verifier.py` changes. Configured through Kiro's Hook UI; I didn't confirm it firing.
+- **Property-based testing**: `hypothesis` (tests only) checks that every placer grid spells its answers, that the verifier accepts every grid the placer produces, and that corrupting any letter is rejected. 30 tests pass.
+- **MCP**: `mcp_server.py`, registered in `.kiro/settings/mcp.json`, exposes the symbol check as a tool (`is_real_symbol`). Kiro called it to confirm a real symbol and reject a made-up one. I created `mcp.json` by hand because Kiro's write to it was blocked.
 
 ## License
 MIT
