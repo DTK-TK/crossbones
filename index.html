@@ -10,6 +10,7 @@ p{color:#9a8f78;font-style:italic;margin:0 0 24px}
 input{width:100%;box-sizing:border-box;padding:14px;background:#0f0b0b;border:1px solid #3b1a1a;color:#e8dfc8;font-size:16px}
 button{margin-top:12px;padding:12px 22px;background:#b3121b;border:0;color:#fff;letter-spacing:2px;text-transform:uppercase;cursor:pointer}
 a{color:#ff6b6b}.small{font-size:13px;margin-top:20px}
+.ex{margin-top:14px;font-size:14px;color:#9a8f78}
 </style></head><body><main>
 <h1>Crossbones</h1>
 <p>Paste a public Python repo. Get a crossword where every answer is a verified real symbol.</p>
@@ -17,6 +18,21 @@ a{color:#ff6b6b}.small{font-size:13px;margin-top:20px}
  <input name="repo" placeholder="https://github.com/pallets/click" required>
  <button>Dig it up</button>
 </form>
+<div class="ex">
+ Try one:
+ <a href="#" data-r="https://github.com/pallets/click">click</a> ·
+ <a href="#" data-r="https://github.com/psf/requests">requests</a> ·
+ <a href="#" data-r="https://github.com/pallets/flask">flask</a>
+</div>
 <p class="small">Or see the demo with LLM-written clues: <a href="/crossword.html">click library</a></p>
 <p class="small">Builds can take 10 to 20 seconds. Clues here are generated from docstrings, not by an LLM.</p>
+<script>
+const box=document.querySelector('input[name=repo]');
+document.querySelectorAll('.ex a').forEach(a=>a.addEventListener('click',e=>{
+  e.preventDefault();box.value=a.dataset.r;document.querySelector('form').requestSubmit();
+}));
+document.querySelector('form').addEventListener('submit',()=>{
+  const b=document.querySelector('button');b.textContent='Digging...';b.disabled=true;
+});
+</script>
 </main></body></html>
