@@ -15,8 +15,8 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
  background:radial-gradient(600px 300px at 20% 10%,#b3121b22,transparent 70%),
  radial-gradient(500px 300px at 85% 30%,#5a1a6a22,transparent 70%);animation:drift 14s ease-in-out infinite alternate}
 @keyframes drift{from{transform:translate(0,0)}to{transform:translate(30px,20px)}}
-h1{animation:flicker 5s infinite}
-@keyframes flicker{0%,92%,100%{opacity:1}93%{opacity:.55}95%{opacity:1}97%{opacity:.7}}
+h1{animation:flicker 3s infinite}
+@keyframes flicker{0%,88%,100%{opacity:1;text-shadow:0 0 14px #b3121b}89%{opacity:.15;text-shadow:none}91%{opacity:1;text-shadow:0 0 22px #ff2a2a}93%{opacity:.3;text-shadow:none}95%{opacity:.9}96%{opacity:.1;text-shadow:none}98%{opacity:1;text-shadow:0 0 18px #b3121b}}
 </style></head><body><main>
 <h1>Crossbones</h1>
 <p>Paste a public Python repo. Get a crossword where every answer is a verified real symbol.</p>
