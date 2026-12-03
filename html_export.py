@@ -2,7 +2,15 @@ import json
 from renderer import number_entries
 
 TEMPLATE = r"""<!doctype html>
-<html><head><meta charset="utf-8"><title>Crossbones</title>
+<html><head><meta charset="utf-8"><title>Crossbones | Dig up your codebase</title>
+<meta name="description" content="Turns a Python codebase into a crossword that teaches you the code. Every answer is a verified real symbol.">
+<meta name="theme-color" content="#0a0708">
+<meta property="og:title" content="Crossbones">
+<meta property="og:description" content="A crossword built from a real codebase. Nothing here is invented.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='52' font-size='52'%3E%E2%98%A0%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;800&family=Special+Elite&display=swap" rel="stylesheet">
 <style>
 body{font-family:Georgia,'Times New Roman',serif;margin:20px;min-height:100vh;color:#d9d0bb;
  background:radial-gradient(ellipse at 50% -10%,#3a0a0e 0%,#0a0708 60%,#000 100%)}
@@ -42,6 +50,9 @@ h3{margin:16px 0 4px;color:#b3121b;letter-spacing:4px;text-transform:uppercase;
  max-height:75vh;overflow:auto;padding-right:8px}
 .col{min-width:0}
 @media(max-width:900px){.clues{grid-template-columns:1fr;max-height:none}}
+h1{font-family:'Cinzel',Georgia,serif;font-weight:800}
+h3,.pipe span,button{font-family:'Cinzel',Georgia,serif}
+.rname,.origin,.rorig{font-family:'Special Elite','Courier New',monospace}
 </style></head><body>
 <h1><svg width="56" height="56" viewBox="0 0 64 64"><g fill="#e8dfc8"><g transform="rotate(45 32 32)"><rect x="6" y="28" width="52" height="8" rx="4"/><circle cx="8" cy="26" r="6"/><circle cx="8" cy="38" r="6"/><circle cx="56" cy="26" r="6"/><circle cx="56" cy="38" r="6"/></g><g transform="rotate(-45 32 32)"><rect x="6" y="28" width="52" height="8" rx="4"/><circle cx="8" cy="26" r="6"/><circle cx="8" cy="38" r="6"/><circle cx="56" cy="26" r="6"/><circle cx="56" cy="38" r="6"/></g></g></svg>Crossbones</h1>
 <div class="sub">Dig up the code. Every answer is a verified symbol. Nothing here is a ghost.</div>

@@ -39,13 +39,62 @@ h3{margin:16px 0 4px;color:#b3121b;letter-spacing:4px;text-transform:uppercase;
  max-height:75vh;overflow:auto;padding-right:8px}
 .col{min-width:0}
 @media(max-width:900px){.clues{grid-template-columns:1fr;max-height:none}}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+ background:radial-gradient(600px 300px at 20% 10%,#b3121b22,transparent 70%),
+ radial-gradient(500px 300px at 85% 30%,#5a1a6a22,transparent 70%);animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translate(0,0)}to{transform:translate(30px,20px)}}
+h1{animation:flicker 5s infinite}
+@keyframes flicker{0%,92%,100%{opacity:1}93%{opacity:.55}95%{opacity:1}97%{opacity:.7}}
+.pipe{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 16px}
+.pipe span{display:flex;flex-direction:column;padding:8px 14px;border:1px solid #3b1a1a;background:#120a0a;
+ letter-spacing:3px;font-size:12px;color:#e8dfc8}
+.pipe small{letter-spacing:1px;color:#9a8f78;font-size:10px;text-transform:none;margin-top:2px}
+.pipe i{color:#b3121b;font-style:normal}
+.pipe span.v{border-color:#3b6b3b;color:#9fbf8a;box-shadow:0 0 12px #3b6b3b55}
+#stats{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+.chip{padding:4px 10px;background:#1a0809;border:1px solid #3b1a1a;font-size:12px;letter-spacing:1px;color:#c9b99a}
+.chip b{color:#e8dfc8;font-size:15px;margin-right:4px}
+td.on input{transition:background .2s,transform .1s}
+td.on input:hover{background:#f4ead2}
+td.on input.good{animation:pop .35s}
+@keyframes pop{50%{transform:scale(1.18)}}
+.clue{background:#0f0809;margin:0 0 6px;border:1px solid #241214}
+.clue:hover{transform:translateX(3px);transition:transform .15s}
+body.win #gridbox{animation:glow 1.6s ease-in-out infinite alternate}
+@keyframes glow{from{box-shadow:0 0 18px #3b6b3b66,inset 0 0 20px #000}to{box-shadow:0 0 42px #9fbf8aaa,inset 0 0 20px #000}}
+::-webkit-scrollbar{width:10px}::-webkit-scrollbar-thumb{background:#3b1a1a;border-radius:5px}
+.foot{margin:28px 0 8px;color:#6f6552;font-size:12px;letter-spacing:1px;border-top:1px solid #241214;padding-top:10px}
+.report{margin:28px 0 0;padding:16px;background:linear-gradient(160deg,#150a0b,#0c0707);
+ border:1px solid #3b1a1a;box-shadow:0 0 24px #b3121b22}
+.report h3{margin-top:0}
+.rnote{color:#9a8f78;font-size:12px;font-style:italic;margin:0 0 10px}
+#rep{width:100%;border-collapse:collapse;font-size:13px}
+#rep th{text-align:left;color:#9a8f78;letter-spacing:2px;font-size:11px;text-transform:uppercase;
+ padding:6px 10px;border-bottom:1px solid #3b1a1a}
+.report td{width:auto;height:auto;padding:6px 10px;position:static;border-bottom:1px solid #1d0e10}
+.report tr:hover td{background:#1a0b0d}
+.ok{color:#9fbf8a}.no{color:#ff6b6b;font-weight:bold}.na{color:#6f6552}
+.rname{font-family:'Courier New',monospace;color:#e8dfc8;letter-spacing:1px}
+.rorig{font-family:'Courier New',monospace;color:#c9473f;font-size:12px}
+tr.fake td{background:#2a0a0c;animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+#verdict{margin:10px 0 0;min-height:20px;font-size:14px}
+h1{background:linear-gradient(90deg,#e8dfc8,#ff4a4a,#e8dfc8);-webkit-background-clip:text;
+ background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none}
+h1 svg{-webkit-text-fill-color:initial}
 </style></head><body>
 <h1><svg width="56" height="56" viewBox="0 0 64 64"><g fill="#e8dfc8"><g transform="rotate(45 32 32)"><rect x="6" y="28" width="52" height="8" rx="4"/><circle cx="8" cy="26" r="6"/><circle cx="8" cy="38" r="6"/><circle cx="56" cy="26" r="6"/><circle cx="56" cy="38" r="6"/></g><g transform="rotate(-45 32 32)"><rect x="6" y="28" width="52" height="8" rx="4"/><circle cx="8" cy="26" r="6"/><circle cx="8" cy="38" r="6"/><circle cx="56" cy="26" r="6"/><circle cx="56" cy="38" r="6"/></g></g></svg>Crossbones</h1>
 <div class="sub">Dig up the code. Every answer is a verified symbol. Nothing here is a ghost.</div>
+<div class="pipe"><span>EXTRACT<small>ast, real symbols</small></span><i>&rarr;</i>
+<span>PLACE<small>greedy crossword</small></span><i>&rarr;</i>
+<span>CLUE<small>LLM, cached</small></span><i>&rarr;</i>
+<span class="v">VERIFY<small>nothing invented</small></span></div>
+<div id="stats"></div>
 <button onclick="check()">Judge</button>
 <button onclick="revealWord()">Exhume word</button>
 <button onclick="revealAll()">Dig up all</button>
 <button onclick="clearAll()">Bury</button>
+<button onclick="fakeDemo()">Try a fake answer</button>
 <div class="badge" id="badge"></div>
 <div id="progress"></div>
 <div class="banner" id="banner">Click a square or a clue to begin.</div>
@@ -55,6 +104,14 @@ h3{margin:16px 0 4px;color:#b3121b;letter-spacing:4px;text-transform:uppercase;
   <div class="col"><h3>Across</h3><div id="across"></div></div>
   <div class="col"><h3>Down</h3><div id="down"></div></div>
  </div>
+</div>
+<div class="report">
+ <h3>Verification report</h3>
+ <div class="rnote">Each answer is checked before you see it. The symbol check ran in verifier.py at build time. The other three are recomputed here from the page data.</div>
+ <div style="overflow:auto"><table id="rep"><thead><tr>
+  <th>Answer</th><th>Origin</th><th>Real symbol</th><th>Grid spells it</th><th>Clue clean</th><th>Crossings agree</th>
+ </tr></thead><tbody id="repb"></tbody></table></div>
+ <div id="verdict"></div>
 </div>
 <script>
 const D={"h": 40, "w": 42, "cells": [[11, 14, "F"], [11, 15, "O"], [11, 16, "R"], [11, 17, "M"], [11, 18, "A"], [11, 19, "T"], [11, 20, "H"], [11, 21, "E"], [11, 22, "L"], [11, 23, "P"], [11, 24, "T"], [11, 25, "E"], [11, 26, "X"], [11, 27, "T"], [12, 14, "O"], [13, 14, "R"], [14, 14, "M"], [15, 14, "A"], [16, 14, "T"], [17, 14, "A"], [18, 14, "R"], [19, 14, "G"], [20, 14, "U"], [21, 14, "M"], [22, 14, "E"], [23, 14, "N"], [24, 14, "T"], [25, 14, "S"], [9, 17, "C"], [10, 17, "O"], [12, 17, "P"], [13, 17, "L"], [14, 17, "E"], [15, 17, "T"], [16, 17, "I"], [17, 17, "O"], [18, 17, "N"], [19, 17, "I"], [20, 17, "T"], [21, 17, "E"], [22, 17, "M"], [12, 23, "A"], [13, 23, "T"], [14, 23, "C"], [15, 23, "H"], [16, 23, "E"], [17, 23, "D"], [18, 23, "P"], [19, 23, "D"], [20, 23, "B"], [21, 23, "I"], [22, 23, "N"], [23, 23, "I"], [24, 23, "T"], [7, 19, "S"], [8, 19, "P"], [9, 19, "L"], [10, 19, "I"], [12, 19, "A"], [13, 19, "R"], [14, 19, "G"], [15, 19, "S"], [16, 19, "T"], [17, 19, "R"], [18, 19, "I"], [19, 19, "N"], [20, 19, "G"], [8, 27, "W"], [9, 27, "R"], [10, 27, "I"], [12, 27, "E"], [13, 27, "P"], [14, 27, "A"], [15, 27, "R"], [16, 27, "A"], [17, 27, "G"], [18, 27, "R"], [19, 27, "A"], [20, 27, "P"], [21, 27, "H"], [8, 21, "M"], [9, 21, "A"], [10, 21, "K"], [12, 21, "S"], [13, 21, "U"], [14, 21, "B"], [15, 21, "C"], [16, 21, "O"], [17, 21, "N"], [18, 21, "T"], [19, 21, "E"], [20, 21, "X"], [21, 21, "T"], [10, 25, "R"], [12, 25, "S"], [13, 25, "O"], [14, 25, "L"], [15, 25, "V"], [16, 25, "E"], [17, 25, "C"], [18, 25, "O"], [19, 25, "N"], [20, 25, "T"], [21, 25, "E"], [22, 25, "X"], [23, 25, "T"], [25, 5, "G"], [25, 6, "E"], [25, 7, "T"], [25, 8, "B"], [25, 9, "I"], [25, 10, "N"], [25, 11, "A"], [25, 12, "R"], [25, 13, "Y"], [25, 15, "T"], [25, 16, "R"], [25, 17, "E"], [25, 18, "A"], [25, 19, "M"], [22, 0, "N"], [22, 1, "O"], [22, 2, "R"], [22, 3, "M"], [22, 4, "A"], [22, 5, "L"], [22, 6, "I"], [22, 7, "Z"], [22, 8, "E"], [22, 9, "C"], [22, 10, "H"], [22, 11, "O"], [22, 12, "I"], [22, 13, "C"], [13, 1, "I"], [13, 2, "N"], [13, 3, "T"], [13, 4, "E"], [13, 5, "R"], [13, 6, "P"], [13, 7, "R"], [13, 8, "E"], [13, 9, "T"], [13, 10, "C"], [13, 11, "O"], [13, 12, "L"], [13, 13, "O"], [16, 1, "R"], [16, 2, "E"], [16, 3, "A"], [16, 4, "D"], [16, 5, "L"], [16, 6, "I"], [16, 7, "N"], [16, 8, "E"], [16, 9, "P"], [16, 10, "R"], [16, 11, "O"], [16, 12, "M"], [16, 13, "P"], [19, 0, "I"], [19, 1, "S"], [19, 2, "A"], [19, 3, "S"], [19, 4, "C"], [19, 5, "I"], [19, 6, "I"], [19, 7, "E"], [19, 8, "N"], [19, 9, "C"], [19, 10, "O"], [19, 11, "D"], [19, 12, "I"], [19, 13, "N"], [13, 28, "R"], [13, 29, "O"], [13, 30, "M"], [13, 31, "P"], [13, 32, "T"], [13, 33, "F"], [13, 34, "O"], [13, 35, "R"], [13, 36, "V"], [13, 37, "A"], [13, 38, "L"], [13, 39, "U"], [13, 40, "E"], [17, 28, "E"], [17, 29, "T"], [17, 30, "B"], [17, 31, "E"], [17, 32, "S"], [17, 33, "T"], [17, 34, "E"], [17, 35, "N"], [17, 36, "C"], [17, 37, "O"], [17, 38, "D"], [17, 39, "I"], [17, 40, "N"], [17, 41, "G"], [26, 8, "A"], [27, 8, "D"], [28, 8, "O"], [29, 8, "P"], [30, 8, "T"], [31, 8, "I"], [32, 8, "O"], [33, 8, "N"], [34, 8, "U"], [35, 8, "S"], [36, 8, "A"], [37, 8, "G"], [38, 8, "E"], [24, 6, "L"], [26, 6, "S"], [27, 6, "S"], [28, 6, "U"], [29, 6, "S"], [30, 6, "E"], [31, 6, "S"], [32, 6, "R"], [33, 6, "A"], [34, 6, "W"], [35, 6, "M"], [36, 6, "O"], [37, 6, "D"], [38, 6, "E"], [24, 11, "V"], [26, 11, "L"], [27, 11, "U"], [28, 11, "E"], [29, 11, "I"], [30, 11, "S"], [31, 11, "M"], [32, 11, "I"], [33, 11, "S"], [34, 11, "S"], [35, 11, "I"], [36, 11, "N"], [37, 11, "G"], [24, 17, "G"], [26, 17, "T"], [27, 17, "S"], [28, 17, "H"], [29, 17, "O"], [30, 17, "R"], [31, 17, "T"], [32, 17, "H"], [33, 17, "E"], [34, 17, "L"], [35, 17, "P"], [36, 17, "S"], [37, 17, "T"], [38, 17, "R"], [7, 6, "G"], [7, 7, "E"], [7, 8, "T"], [7, 9, "C"], [7, 10, "O"], [7, 11, "M"], [7, 12, "P"], [7, 13, "L"], [7, 14, "E"], [7, 15, "T"], [7, 16, "I"], [7, 17, "O"], [7, 18, "N"], [26, 19, "A"], [27, 19, "S"], [28, 19, "K"], [29, 19, "H"], [30, 19, "I"], [31, 19, "D"], [32, 19, "D"], [33, 19, "E"], [34, 19, "N"], [35, 19, "I"], [36, 19, "N"], [37, 19, "P"], [38, 19, "U"], [39, 19, "T"], [1, 36, "V"], [2, 36, "A"], [3, 36, "L"], [4, 36, "U"], [5, 36, "E"], [6, 36, "F"], [7, 36, "R"], [8, 36, "O"], [9, 36, "M"], [10, 36, "E"], [11, 36, "N"], [12, 36, "V"], [14, 36, "A"], [15, 36, "R"], [0, 2, "C"], [1, 2, "L"], [2, 2, "I"], [3, 2, "C"], [4, 2, "K"], [5, 2, "E"], [6, 2, "X"], [7, 2, "C"], [8, 2, "E"], [9, 2, "P"], [10, 2, "T"], [11, 2, "I"], [12, 2, "O"], [20, 28, "A"], [20, 29, "S"], [20, 30, "S"], [20, 31, "W"], [20, 32, "O"], [20, 33, "R"], [20, 34, "D"], [20, 35, "O"], [20, 36, "P"], [20, 37, "T"], [20, 38, "I"], [20, 39, "O"], [20, 40, "N"], [21, 1, "F"], [23, 1, "R"], [24, 1, "M"], [25, 1, "A"], [26, 1, "T"], [27, 1, "C"], [28, 1, "O"], [29, 1, "M"], [30, 1, "M"], [31, 1, "A"], [32, 1, "N"], [33, 1, "D"], [34, 1, "S"]], "entries": [{"n": 9, "dir": "across", "r": 11, "c": 14, "len": 14, "answer": "FORMATHELPTEXT", "clue": "Outputs assistance guide when available. (14)", "origin": "click\\core.py:1301"}, {"n": 9, "dir": "down", "r": 11, "c": 14, "len": 15, "answer": "FORMATARGUMENTS", "clue": "Adds arguments to formatter when at least one has help. (15)", "origin": "click\\core.py:1331"}, {"n": 7, "dir": "down", "r": 9, "c": 17, "len": 14, "answer": "COMPLETIONITEM", "clue": "Suggests a value with optional type and help metadata for shells. (14)", "origin": "click\\shell_completion.py:67"}, {"n": 10, "dir": "down", "r": 11, "c": 23, "len": 14, "answer": "PATCHEDPDBINIT", "clue": "Restore interactive debugging when tests redirect standard streams. (14)", "origin": "click\\testing.py:554"}, {"n": 4, "dir": "down", "r": 7, "c": 19, "len": 14, "answer": "SPLITARGSTRING", "clue": "Splits command arguments, tolerating unfinished quotes or backslashes. (14)", "origin": "click\\shell_completion.py:598"}, {"n": 6, "dir": "down", "r": 8, "c": 27, "len": 14, "answer": "WRITEPARAGRAPH", "clue": "Adds a block of text to the document. (14)", "origin": "click\\formatting.py:217"}, {"n": 5, "dir": "down", "r": 8, "c": 21, "len": 14, "answer": "MAKESUBCONTEXT", "clue": "Produce a duplicate setting to execute a subsequent instruction. (14)", "origin": "click\\core.py:868"}, {"n": 8, "dir": "down", "r": 10, "c": 25, "len": 14, "answer": "RESOLVECONTEXT", "clue": "Build hierarchy from command and arguments without prompting. (14)", "origin": "click\\shell_completion.py:691"}, {"n": 22, "dir": "across", "r": 25, "c": 5, "len": 15, "answer": "GETBINARYSTREAM", "clue": "Retrieve a binary stream for system input, output, or error. (15)", "origin": "click\\utils.py:333"}, {"n": 18, "dir": "across", "r": 22, "c": 0, "len": 15, "answer": "NORMALIZECHOICE", "clue": "Transform string into consistent value for selection comparison. (15)", "origin": "click\\types.py:388"}, {"n": 11, "dir": "across", "r": 13, "c": 1, "len": 14, "answer": "INTERPRETCOLOR", "clue": "Translates color descriptors into terminal escape codes. (14)", "origin": "click\\termui.py:616"}, {"n": 13, "dir": "across", "r": 16, "c": 1, "len": 14, "answer": "READLINEPROMPT", "clue": "Function passes prompt to input, stripping color codes for editable lines (14)", "origin": "click\\termui.py:85"}, {"n": 15, "dir": "across", "r": 19, "c": 0, "len": 15, "answer": "ISASCIIENCODING", "clue": "Confirms a text encoding contains only 7\u2011bit ASCII characters. (15)", "origin": "click\\_compat.py:43"}, {"n": 12, "dir": "across", "r": 13, "c": 27, "len": 14, "answer": "PROMPTFORVALUE", "clue": "Ask repeatedly until user supplies acceptable input. (14)", "origin": "click\\core.py:3682"}, {"n": 14, "dir": "across", "r": 17, "c": 27, "len": 15, "answer": "GETBESTENCODING", "clue": "Finds encoding when default missing. (15)", "origin": "click\\_compat.py:51"}, {"n": 23, "dir": "down", "r": 25, "c": 8, "len": 14, "answer": "BADOPTIONUSAGE", "clue": "Error when flag given with wrong number of values. (14)", "origin": "click\\exceptions.py:304"}, {"n": 19, "dir": "down", "r": 24, "c": 6, "len": 15, "answer": "LESSUSESRAWMODE", "clue": "Spot the option that turns on raw control characters in less. (15)", "origin": "click\\_termui_impl.py:518"}, {"n": 20, "dir": "down", "r": 24, "c": 11, "len": 14, "answer": "VALUEISMISSING", "clue": "Determines if a required option lacks a non\u2011empty value. (14)", "origin": "click\\core.py:2772"}, {"n": 21, "dir": "down", "r": 24, "c": 17, "len": 15, "answer": "GETSHORTHELPSTR", "clue": "Trimmed guide for quick command overview. (15)", "origin": "click\\core.py:1266"}, {"n": 3, "dir": "across", "r": 7, "c": 6, "len": 14, "answer": "GETCOMPLETIONS", "clue": "Retrieve suggestions for unfinished command line input. (14)", "origin": "click\\shell_completion.py:353"}, {"n": 24, "dir": "down", "r": 25, "c": 19, "len": 15, "answer": "MASKHIDDENINPUT", "clue": "Hide text in a string without partial matches. (15)", "origin": "click\\termui.py:61"}, {"n": 2, "dir": "down", "r": 1, "c": 36, "len": 15, "answer": "VALUEFROMENVVAR", "clue": "Retrieve and optionally split environment variable content. (15)", "origin": "click\\core.py:2897"}, {"n": 1, "dir": "down", "r": 0, "c": 2, "len": 14, "answer": "CLICKEXCEPTION", "clue": "Error type triggered by user input in command-line tools. (14)", "origin": "click\\exceptions.py:35"}, {"n": 16, "dir": "across", "r": 20, "c": 27, "len": 14, "answer": "PASSWORDOPTION", "clue": "Adds hidden prompt for secure entry twice. (14)", "origin": "click\\decorators.py:400"}, {"n": 17, "dir": "down", "r": 21, "c": 1, "len": 14, "answer": "FORMATCOMMANDS", "clue": "Adds commands after options in multi-method format. (14)", "origin": "click\\core.py:2001"}]};
@@ -149,15 +206,59 @@ function clearAll(){
   document.getElementById('banner').textContent='Click a square or a clue to begin.';
   Object.values(inputs).forEach(i=>{i.value='';i.classList.remove('good','bad');});
   D.entries.forEach((e,i)=>{document.getElementById('o'+i).hidden=true;});
+  const f=document.querySelector('#repb tr.fake');if(f)f.remove();
 }
 document.getElementById('badge').textContent='\u2713 '+D.entries.length+' of '+D.entries.length+' answers verified as real symbols in the repo';
 function updateProgress(){
   let done=0;
   D.entries.forEach(e=>{if(cellsOf(e).every((k,j)=>inputs[k].value===e.answer[j]))done++;});
   document.getElementById('progress').textContent=done+' of '+D.entries.length+' solved';
-  if(done===D.entries.length)document.getElementById('banner').textContent='Every bone unearthed. Nothing here was invented.';
+  const won=done===D.entries.length&&done>0;
+  document.body.classList.toggle('win',won);
+  if(won)document.getElementById('banner').textContent='Every bone unearthed. Nothing here was invented.';
 }
 document.addEventListener('input',updateProgress);
 document.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>setTimeout(updateProgress,0)));
+(function(){
+  const files=new Set(D.entries.map(e=>e.origin.split(':')[0])).size;
+  document.getElementById('stats').innerHTML=
+   '<span class="chip"><b>'+D.entries.length+'</b>words</span>'+
+   '<span class="chip"><b>'+files+'</b>source files</span>'+
+   '<span class="chip"><b>0</b>invented</span>';
+})();
+const GRID={};D.cells.forEach(c=>{GRID[key(c[0],c[1])]=c[2];});
+function mark(ok){const s=document.createElement('span');s.className=ok===null?'na':ok?'ok':'no';
+ s.textContent=ok===null?'\u2014':ok?'\u2713':'\u2717 FAIL';return s;}
+function addRow(name,origin,checks,cls){
+  const tr=document.createElement('tr');if(cls)tr.className=cls;
+  const a=document.createElement('td');a.className='rname';a.textContent=name;
+  const b=document.createElement('td');b.className='rorig';b.textContent=origin;
+  tr.appendChild(a);tr.appendChild(b);
+  checks.forEach(c=>{const td=document.createElement('td');td.appendChild(mark(c));tr.appendChild(td);});
+  return tr;
+}
+function buildReport(){
+  const body=document.getElementById('repb');let pass=0;
+  D.entries.slice().sort((x,y)=>x.n-y.n||(x.dir<y.dir?-1:1)).forEach(e=>{
+    const ks=cellsOf(e);
+    const spells=ks.map(k=>GRID[k]).join('')===e.answer;
+    const clueOk=!e.clue.toLowerCase().replace(/[^a-z]/g,'').includes(e.answer.toLowerCase());
+    const cross=ks.every(k=>entriesAt(k).every(o=>o.answer[cellsOf(o).indexOf(k)]===GRID[k]));
+    if(spells&&clueOk&&cross)pass++;
+    body.appendChild(addRow(e.answer,e.origin,[true,spells,clueOk,cross]));
+  });
+  document.getElementById('verdict').innerHTML=
+    '<span class="ok">'+pass+' of '+D.entries.length+' entries pass all four checks.</span>';
+}
+function fakeDemo(){
+  const body=document.getElementById('repb');
+  const old=body.querySelector('tr.fake');if(old)old.remove();
+  body.insertBefore(addRow('BANANASPLIT','(not in repo)',[false,null,null,null],'fake'),body.firstChild);
+  document.getElementById('verdict').innerHTML=
+   '<span class="no">REJECTED: BANANASPLIT is not a real symbol in this repo.</span> '+
+   '<span class="na">(Demo of the symbol check. Press Bury to clear.)</span>';
+  document.querySelector('.report').scrollIntoView({behavior:'smooth'});
+}
+buildReport();
 updateProgress();
-</script></body></html>
+</script><div class="foot">Built with Kiro for Kiroween 2026. Every answer is checked against the repo before you see it.</div></body></html>
