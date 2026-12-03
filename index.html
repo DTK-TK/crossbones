@@ -11,6 +11,12 @@ input{width:100%;box-sizing:border-box;padding:14px;background:#0f0b0b;border:1p
 button{margin-top:12px;padding:12px 22px;background:#b3121b;border:0;color:#fff;letter-spacing:2px;text-transform:uppercase;cursor:pointer}
 a{color:#ff6b6b}.small{font-size:13px;margin-top:20px}
 .ex{margin-top:14px;font-size:14px;color:#9a8f78}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+ background:radial-gradient(600px 300px at 20% 10%,#b3121b22,transparent 70%),
+ radial-gradient(500px 300px at 85% 30%,#5a1a6a22,transparent 70%);animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translate(0,0)}to{transform:translate(30px,20px)}}
+h1{animation:flicker 5s infinite}
+@keyframes flicker{0%,92%,100%{opacity:1}93%{opacity:.55}95%{opacity:1}97%{opacity:.7}}
 </style></head><body><main>
 <h1>Crossbones</h1>
 <p>Paste a public Python repo. Get a crossword where every answer is a verified real symbol.</p>
@@ -20,12 +26,11 @@ a{color:#ff6b6b}.small{font-size:13px;margin-top:20px}
 </form>
 <div class="ex">
  Try one:
- <a href="#" data-r="https://github.com/pallets/click">click</a> ·
- <a href="#" data-r="https://github.com/psf/requests">requests</a> ·
+ <a href="#" data-r="https://github.com/pallets/click">click</a> &middot;
+ <a href="#" data-r="https://github.com/psf/requests">requests</a> &middot;
  <a href="#" data-r="https://github.com/pallets/flask">flask</a>
 </div>
-<p class="small">Or see the demo with LLM-written clues: <a href="/crossword.html">click library</a></p>
-<p class="small">Builds take 10 to 20 seconds. For LLM-written clues, see the <a href="/crossword.html">demo</a>.</p>
+<p class="small">Builds take 10 to 20 seconds. Or open the <a href="/crossword.html">demo puzzle</a> built from the click library, with clues written by Groq.</p>
 <script>
 const box=document.querySelector('input[name=repo]');
 document.querySelectorAll('.ex a').forEach(a=>a.addEventListener('click',e=>{
