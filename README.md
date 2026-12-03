@@ -30,7 +30,10 @@ python demo_verifier.py <path-to-a-python-repo>
 ```
 
 ## Tests
+Property-based tests need `hypothesis` (tests only). Everything else is standard library.
+
 ```
+python -m pip install hypothesis
 python -m unittest discover tests
 ```
 

@@ -23,7 +23,7 @@ td.on input.good{background:#9fbf8a}
 td.on input.bad{background:#d65a5a;color:#fff}
 td.on input:focus{outline:2px solid #b3121b;background:#f4ead2}
 .n{position:absolute;top:0;left:2px;font-size:9px;color:#6a1016;font-weight:bold;pointer-events:none}
-.clues{max-width:560px}
+.clues{max-height:70vh;overflow:auto;padding-right:8px}
 .clue{padding:5px 8px;cursor:pointer;border-radius:2px;border-left:2px solid transparent}
 .clue:hover,.clue.sel{background:#2a0e11;border-left-color:#b3121b}
 .origin{color:#c9473f;font-family:'Courier New',monospace;font-size:12px;margin-top:2px}
@@ -33,6 +33,15 @@ button{margin:0 6px 12px 0;padding:7px 14px;border:1px solid #b3121b;border-radi
 button:hover{background:#b3121b;color:#fff;box-shadow:0 0 10px #b3121b}
 h3{margin:16px 0 4px;color:#b3121b;letter-spacing:4px;text-transform:uppercase;
  border-bottom:1px solid #3b1a1a;padding-bottom:4px}
+.banner{margin:0 0 12px;padding:10px 14px;border-left:3px solid #b3121b;background:#1a0809;min-height:22px;font-size:17px}
+.badge{display:inline-block;margin:0 0 12px;padding:4px 10px;border:1px solid #3b6b3b;color:#9fbf8a;font-size:12px;letter-spacing:1px;text-transform:uppercase}
+#progress{color:#9a8f78;margin:0 0 8px;font-size:13px}
+.clues{max-height:70vh;overflow:auto;padding-right:8px}
+@media(max-width:700px){td{width:24px;height:24px}td.on input{font-size:13px}}
+.clues{display:grid;grid-template-columns:1fr 1fr;gap:24px;flex:1 1 640px;max-width:1000px;
+ max-height:75vh;overflow:auto;padding-right:8px}
+.col{min-width:0}
+@media(max-width:900px){.clues{grid-template-columns:1fr;max-height:none}}
 </style></head><body>
 <h1><svg width="56" height="56" viewBox="0 0 64 64"><g fill="#e8dfc8"><g transform="rotate(45 32 32)"><rect x="6" y="28" width="52" height="8" rx="4"/><circle cx="8" cy="26" r="6"/><circle cx="8" cy="38" r="6"/><circle cx="56" cy="26" r="6"/><circle cx="56" cy="38" r="6"/></g><g transform="rotate(-45 32 32)"><rect x="6" y="28" width="52" height="8" rx="4"/><circle cx="8" cy="26" r="6"/><circle cx="8" cy="38" r="6"/><circle cx="56" cy="26" r="6"/><circle cx="56" cy="38" r="6"/></g></g></svg>Crossbones</h1>
 <div class="sub">Dig up the code. Every answer is a verified symbol. Nothing here is a ghost.</div>
@@ -40,9 +49,15 @@ h3{margin:16px 0 4px;color:#b3121b;letter-spacing:4px;text-transform:uppercase;
 <button onclick="revealWord()">Exhume word</button>
 <button onclick="revealAll()">Dig up all</button>
 <button onclick="clearAll()">Bury</button>
+<div class="badge" id="badge"></div>
+<div id="progress"></div>
+<div class="banner" id="banner">Click a square or a clue to begin.</div>
 <div class="wrap">
  <div id="gridbox"><table id="grid"></table></div>
- <div class="clues"><h3>Across</h3><div id="across"></div><h3>Down</h3><div id="down"></div></div>
+ <div class="clues">
+  <div class="col"><h3>Across</h3><div id="across"></div></div>
+  <div class="col"><h3>Down</h3><div id="down"></div></div>
+ </div>
 </div>
 <script>
 const D=__DATA__;
@@ -58,6 +73,7 @@ function highlight(){
   Object.values(inputs).forEach(i=>i.classList.remove('hl'));
   if(active)cellsOf(active).forEach(k=>inputs[k].classList.add('hl'));
   document.querySelectorAll('.clue').forEach(d=>d.classList.toggle('sel',active&&+d.dataset.i===D.entries.indexOf(active)));
+  document.getElementById('banner').textContent=active?active.n+(active.dir==='across'?' Across: ':' Down: ')+active.clue:'Click a square or a clue to begin.';
 }
 function focusCell(k){inputs[k].focus();}
 function advance(k,step){
@@ -93,6 +109,9 @@ for(let r=0;r<D.h;r++){
       });
       inp.addEventListener('keydown',ev=>{
         if(ev.key==='Backspace'&&!inp.value)advance(k,-1);
+        const d={ArrowLeft:[0,-1],ArrowRight:[0,1],ArrowUp:[-1,0],ArrowDown:[1,0]}[ev.key];
+        if(d){const [r,c]=k.split(',').map(Number);const nk=key(r+d[0],c+d[1]);
+          if(inputs[nk]){ev.preventDefault();focusCell(nk);}}
       });
       td.appendChild(inp);
     }
@@ -130,9 +149,20 @@ function revealWord(){
 }
 function revealAll(){D.entries.forEach((e,i)=>{cellsOf(e).forEach((k,j)=>{inputs[k].value=e.answer[j];});show(i);});check();}
 function clearAll(){
+  document.getElementById('banner').textContent='Click a square or a clue to begin.';
   Object.values(inputs).forEach(i=>{i.value='';i.classList.remove('good','bad');});
   D.entries.forEach((e,i)=>{document.getElementById('o'+i).hidden=true;});
 }
+document.getElementById('badge').textContent='\u2713 '+D.entries.length+' of '+D.entries.length+' answers verified as real symbols in the repo';
+function updateProgress(){
+  let done=0;
+  D.entries.forEach(e=>{if(cellsOf(e).every((k,j)=>inputs[k].value===e.answer[j]))done++;});
+  document.getElementById('progress').textContent=done+' of '+D.entries.length+' solved';
+  if(done===D.entries.length)document.getElementById('banner').textContent='Every bone unearthed. Nothing here was invented.';
+}
+document.addEventListener('input',updateProgress);
+document.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>setTimeout(updateProgress,0)));
+updateProgress();
 </script></body></html>"""
 
 
