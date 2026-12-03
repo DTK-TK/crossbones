@@ -52,7 +52,9 @@ def build_page(repo_url):
 
     symbol_map = {s["answer"]: s for s in symbols}
     clue_map = clues.get_clues(entries, symbol_map)
-    verifier.verify_grid(grid, entries, symbol_map, clue_map)
+    failures = verifier.verify_grid(grid, entries, symbol_map, clue_map)
+    if failures:
+        raise ValueError(f"The verifier rejected {len(failures)} entries, so no puzzle was built.")
 
     out = os.path.join(tempfile.gettempdir(), "out.html")
     html_export.write_html(grid, entries, clue_map, path=out,
