@@ -15,7 +15,7 @@ Three things that don't belong together, joined by a fourth:
 
 ## Two ways to use it
 - **Demo page** (`/crossword.html`): a puzzle built from the `click` library, with LLM-written clues and a live verification report. Try the "fake answer" button to watch the checks reject an invented word.
-- **Web app** (`/`): paste any public GitHub Python repo, or click an example, and get a fresh puzzle built by the same extractor, placer and verifier.
+- **Web app** (`/`): paste any public GitHub Python repo, or click an example, and get a fresh puzzle built by the same extractor, placer and verifier. Live puzzles use template clues from docstrings; the demo page shows the LLM-written clues.
 
 ## Run it locally
 Requires Python 3 (standard library only).
