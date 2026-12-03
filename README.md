@@ -3,8 +3,8 @@
 Turns a Python codebase into a crossword that teaches you the code.
 Every answer is a real symbol from the repo, and a verifier guarantees the puzzle can't invent things.
 
-**Live app:** https://crossbones-lp3rm8802-vishakha19.vercel.app/
-**Demo puzzle:** https://crossbones-lp3rm8802-vishakha19.vercel.app/crossword.html
+- **Live app:** https://crossbones-zeta.vercel.app/
+- **Demo puzzle:** https://crossbones-zeta.vercel.app/crossword.html
 
 ## The stitch (Frankenstein)
 Three things that don't belong together, joined by a fourth:
