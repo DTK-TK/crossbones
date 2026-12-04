@@ -1,0 +1,50 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Crossbones | Built with Kiro</title><style>
+:root{--bone:#e9e2cc;--seam:#2c4a2f;--volt:#7dff4f;--volt2:#4fae2f;--muted:#8d9a86;--thread:#a8946a}
+body{margin:0;min-height:100vh;font-family:Georgia,serif;color:var(--bone);
+ background:radial-gradient(ellipse at 50% -20%,#16341a 0%,#08110a 45%,#030504 100%);padding:56px 70px;box-sizing:border-box}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,#ffffff05 0 1px,transparent 1px 3px)}
+h1{margin:0;font-size:58px;letter-spacing:10px;text-transform:uppercase;text-shadow:0 0 16px var(--volt2)}
+h1 span{color:var(--volt)}
+.sub{color:var(--muted);font-style:italic;font-size:22px;margin:10px 0 34px;border-left:3px solid var(--volt2);padding-left:12px}
+.g{align-items:start;display:grid;grid-template-columns:430px 1fr 1fr;gap:30px;}
+.p{background:#0a120b;border:1px solid var(--seam);outline:1px dashed var(--thread);outline-offset:-8px;padding:26px 28px;
+ opacity:0;animation:in .6s ease-out forwards}
+.p h2{margin:0 0 16px;color:var(--volt);font-size:19px;letter-spacing:5px;text-transform:uppercase;border-bottom:2px dashed var(--thread);padding-bottom:10px}
+.p h2 small{color:var(--muted);letter-spacing:1px;font-size:15px;text-transform:none;margin-left:8px;font-family:'Courier New',monospace}
+pre{margin:0;font:19px/1.6 'Courier New',monospace;color:var(--bone)}
+ul{list-style:none;margin:0;padding:0}
+li{opacity:0;animation:in .4s ease-out forwards}
+.tasks li{font-size:20px;padding:8px 0;border-bottom:1px solid #132015}
+.tasks li b{color:var(--volt);margin-right:8px;text-shadow:0 0 8px var(--volt)}
+.steer li{font-size:19px;padding:9px 0 9px 14px;border-left:3px solid var(--volt2);margin:0 0 10px;background:#0c170e}
+code{font-family:'Courier New',monospace;color:var(--volt);font-size:.92em}
+.kv{font:18px/1.7 'Courier New',monospace} .kv i{color:var(--muted);font-style:normal}
+.big{font-size:46px;color:var(--volt);text-shadow:0 0 14px var(--volt2);font-weight:bold}
+.stack{display:flex;flex-direction:column;gap:30px}
+.note{margin-top:28px;text-align:right;color:#5d6a58;font-size:15px;font-style:italic}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+a{color:var(--volt)}
+.nav{display:flex;gap:22px;margin:0 0 26px;font-size:16px;letter-spacing:1px}
+.nav a{text-decoration:none;border-bottom:1px dashed var(--volt2)}
+@media(max-width:1200px){.g{grid-template-columns:1fr}body{padding:28px 20px}h1{font-size:38px;letter-spacing:6px}}
+@media(prefers-reduced-motion:reduce){.p,li{animation:none!important;opacity:1!important}}
+</style></head><body>
+<div class="nav"><a href="/">&larr; Crossbones</a><a href="/crossword.html">Demo puzzle</a><a href="https://github.com/vishakha-2811/crossbones/tree/main/.kiro">See the .kiro folder on GitHub</a></div>
+<h1>Built with <span>Kiro</span></h1>
+<div class="sub">Everything below is in the repo's .kiro folder.</div>
+<div class="g">
+ <div class="stack">
+  <div class="p" style="animation-delay:0.29s"><h2>.kiro</h2><pre>.kiro/
+├─ specs/crossbones-cli/
+│  ├─ requirements.md
+│  ├─ design.md
+│  └─ tasks.md
+├─ steering/
+│  └─ project.md
+├─ hooks/
+│  └─ run-tests-on-save.json
+└─ settings/
+   └─ mcp.json</pre></div>
+  <div class="p" style="animation-delay:7.20s"><h2>Tests</h2><div class="big">30 pass</div><div style="color:var(--muted);font-size:18px;margin-top:6px">unit, integration and property-based (hypothesis)</div></div>
+ </div>
+ <div class="p tasks" style="animation-delay:0.80s"><h2>Spec <small>tasks.md, 13 of 13 done</small></h2><ul><li style="animation-delay:1.20s"><b>✓</b> 1. Create the <code>Entry</code> dataclass and grid type in <code>placer.py</code></li><li style="animation-delay:1.37s"><b>✓</b> 2. Implement collision and adjacency checks in <code>placer.py</code></li><li style="animation-delay:1.57s"><b>✓</b> 3. Implement <code>can_place</code> and the core placement helpers in <code>placer.py</code></li><li style="animation-delay:1.74s"><b>✓</b> 4. Implement <code>build_grid</code> in <code>placer.py</code></li><li style="animation-delay:1.91s"><b>✓</b> 5. Checkpoint — verify placement logic before continuing</li><li style="animation-delay:2.09s"><b>✓</b> 6. Create <code>verifier.py</code> with the <code>Failure</code> named tuple and <code>verify_grid</code></li><li style="animation-delay:2.29s"><b>✓</b> 7. Create <code>renderer.py</code></li><li style="animation-delay:2.46s"><b>✓</b> 8. Create <code>crossbones.py</code> (CLI entry point)</li><li style="animation-delay:2.63s"><b>✓</b> 9. Create the fixture repo in
