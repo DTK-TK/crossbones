@@ -40,7 +40,7 @@ Requires Python 3 (standard library only).
 ```
 python crossbones.py <path-to-a-python-repo>
 ```
-
+ 
 This prints the verified grid and clues and writes `crossword.html` (and `clues_cache.json`) into the folder you run it from. Run it outside this project folder if you don't want to overwrite the demo page.
 
 On Windows, use `py` instead of `python` if `python` isn't found.
