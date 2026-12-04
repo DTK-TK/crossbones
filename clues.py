@@ -14,13 +14,19 @@ def leaks(clue, answer):
     """True if the clue contains the answer (ignoring spaces, underscores, case)."""
     return _norm(answer) in _norm(clue)
 
+def plain(text):
+    """Strip reStructuredText markup that docstrings use: ``code``, :func:`x`, `x`."""
+    text = re.sub(r":[\w:.-]+:`~?([^`]+)`", r"\1", text)   # :func:`shlex.split` -> shlex.split
+    text = re.sub(r"`{1,2}([^`]+)`{1,2}", r"\1", text)     # ``input()`` -> input()
+    text = re.sub(r"\*{1,2}([^*]+)\*{1,2}", r"\1", text)  # *emphasis* -> emphasis
+    return re.sub(r"\s+", " ", text).strip()
 
 def template_clue(sym):
     """Free clue built from the docstring or the symbol's kind and file."""
     answer, n = sym["answer"], len(sym["answer"])
     doc = (sym.get("doc") or "").strip()
     if doc:
-        first = re.split(r"(?<=[.!?])\s|\n\n", doc)[0].replace("\n", " ").strip()
+        first = plain(first)
         if len(first) > 110:
             first = first[:110].rsplit(" ", 1)[0] + "..."
         if first.endswith(":"):

@@ -16,6 +16,32 @@ MAX_ZIP = 25 * 1024 * 1024
 URL_RE = re.compile(r"^https?://github\.com/([\w.-]+)/([\w.-]+?)(?:\.git)?/?$")
 
 
+SKIP_PARTS = {"tests", "test", "testing", "examples", "example", "docs", "doc",
+              "benchmarks", "scripts", "artwork"}
+
+
+def library_path(zip_name):
+    """Path of a library .py file inside the repo zip, or None to skip it.
+
+    Drops GitHub's top folder (e.g. "click-HEAD/") and a leading "src/", and skips
+    tests, examples and docs, so answers come from the library itself and origins
+    read like "click/core.py".
+    """
+    if not zip_name.endswith(".py"):
+        return None
+    parts = zip_name.split("/")[1:]          # drop "<repo>-HEAD"
+    if parts and parts[0] == "src":
+        parts = parts[1:]
+    if not parts or any(p in ("", ".", "..") for p in parts):
+        return None
+    name = parts[-1]
+    if any(p.lower() in SKIP_PARTS for p in parts[:-1]):
+        return None
+    if name.startswith("test_") or name.endswith("_test.py") or name == "conftest.py":
+        return None
+    return "/".join(parts)
+
+
 def build_page(repo_url):
     m = URL_RE.match(repo_url.strip())
     if not m:
@@ -38,8 +64,12 @@ def build_page(repo_url):
     work = tempfile.mkdtemp()
     with zipfile.ZipFile(io.BytesIO(data)) as z:
         for info in z.infolist():
-            if info.filename.endswith(".py") and info.file_size < 500_000:
-                z.extract(info, work)
+            rel = library_path(info.filename)
+            if rel and info.file_size < 500_000:
+                dest = os.path.join(work, *rel.split("/"))
+                os.makedirs(os.path.dirname(dest), exist_ok=True)
+                with open(dest, "wb") as f:
+                    f.write(z.read(info))
 
     symbols = extract_symbols(work)
     if len(symbols) < 10:
