@@ -103,6 +103,11 @@ tr.fake td{background:#3a0d0b;animation:shake .4s}
 .grp small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px;text-transform:uppercase;margin:0 0 5px}
 .btns{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 .btns button,.btns .badge{margin:0}
+.wrap{justify-content:center}
+h1{justify-content:center}
+.sub{text-align:center;border-left:0;padding-left:0}
+.pipe,#stats,.bar{justify-content:center}
+#progress,.banner{text-align:center}
 </style></head><body>
 <h1><svg width="56" height="56" viewBox="0 0 64 64"><g fill="#e8dfc8"><g transform="rotate(45 32 32)"><rect x="6" y="28" width="52" height="8" rx="4"/><circle cx="8" cy="26" r="6"/><circle cx="8" cy="38" r="6"/><circle cx="56" cy="26" r="6"/><circle cx="56" cy="38" r="6"/></g><g transform="rotate(-45 32 32)"><rect x="6" y="28" width="52" height="8" rx="4"/><circle cx="8" cy="26" r="6"/><circle cx="8" cy="38" r="6"/><circle cx="56" cy="26" r="6"/><circle cx="56" cy="38" r="6"/></g></g></svg>Crossbones</h1>
 <div class="sub">Stitched together from real code. Every answer is a verified symbol. Nothing here is invented.</div>
