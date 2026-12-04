@@ -26,6 +26,7 @@ def template_clue(sym):
     answer, n = sym["answer"], len(sym["answer"])
     doc = (sym.get("doc") or "").strip()
     if doc:
+        first = re.split(r"(?<=[.!?])\s|\n\n", doc)[0].replace("\n", " ").strip()
         first = plain(first)
         if len(first) > 110:
             first = first[:110].rsplit(" ", 1)[0] + "..."
