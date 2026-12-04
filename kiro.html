@@ -47,4 +47,23 @@ a{color:var(--volt)}
    └─ mcp.json</pre></div>
   <div class="p" style="animation-delay:7.20s"><h2>Tests</h2><div class="big">30 pass</div><div style="color:var(--muted);font-size:18px;margin-top:6px">unit, integration and property-based (hypothesis)</div></div>
  </div>
- <div class="p tasks" style="animation-delay:0.80s"><h2>Spec <small>tasks.md, 13 of 13 done</small></h2><ul><li style="animation-delay:1.20s"><b>✓</b> 1. Create the <code>Entry</code> dataclass and grid type in <code>placer.py</code></li><li style="animation-delay:1.37s"><b>✓</b> 2. Implement collision and adjacency checks in <code>placer.py</code></li><li style="animation-delay:1.57s"><b>✓</b> 3. Implement <code>can_place</code> and the core placement helpers in <code>placer.py</code></li><li style="animation-delay:1.74s"><b>✓</b> 4. Implement <code>build_grid</code> in <code>placer.py</code></li><li style="animation-delay:1.91s"><b>✓</b> 5. Checkpoint — verify placement logic before continuing</li><li style="animation-delay:2.09s"><b>✓</b> 6. Create <code>verifier.py</code> with the <code>Failure</code> named tuple and <code>verify_grid</code></li><li style="animation-delay:2.29s"><b>✓</b> 7. Create <code>renderer.py</code></li><li style="animation-delay:2.46s"><b>✓</b> 8. Create <code>crossbones.py</code> (CLI entry point)</li><li style="animation-delay:2.63s"><b>✓</b> 9. Create the fixture repo in
+ <div class="p tasks" style="animation-delay:0.80s"><h2>Spec <small>tasks.md, 13 of 13 done</small></h2><ul><li style="animation-delay:1.20s"><b>✓</b> 1. Create the <code>Entry</code> dataclass and grid type in <code>placer.py</code></li><li style="animation-delay:1.37s"><b>✓</b> 2. Implement collision and adjacency checks in <code>placer.py</code></li><li style="animation-delay:1.57s"><b>✓</b> 3. Implement <code>can_place</code> and the core placement helpers in <code>placer.py</code></li><li style="animation-delay:1.74s"><b>✓</b> 4. Implement <code>build_grid</code> in <code>placer.py</code></li><li style="animation-delay:1.91s"><b>✓</b> 5. Checkpoint — verify placement logic before continuing</li><li style="animation-delay:2.09s"><b>✓</b> 6. Create <code>verifier.py</code> with the <code>Failure</code> named tuple and <code>verify_grid</code></li><li style="animation-delay:2.29s"><b>✓</b> 7. Create <code>renderer.py</code></li><li style="animation-delay:2.46s"><b>✓</b> 8. Create <code>crossbones.py</code> (CLI entry point)</li><li style="animation-delay:2.63s"><b>✓</b> 9. Create the fixture repo in  <code>tests/fixtures/</code></li>
+  <li style="animation-delay:2.83s"><b>✓</b> 10. Write P1 grid-legality tests in <code>tests/test_placer.py</code></li>
+  <li style="animation-delay:3.00s"><b>✓</b> 11. Write P4 verification-detection tests in <code>tests/test_verifier.py</code></li>
+  <li style="animation-delay:3.17s"><b>✓</b> 12. Write P5 round-trip and CLI end-to-end tests in <code>tests/test_integration.py</code></li>
+  <li style="animation-delay:3.37s"><b>✓</b> 13. Final checkpoint — all tests pass</li>
+ </ul></div>
+ <div class="stack">
+  <div class="p steer" style="animation-delay:3.80s"><h2>Steering <small>project.md</small></h2><ul>
+  <li style="animation-delay:4.20s">Every crossword answer MUST be a real symbol (function, class, or file name) from the repo.</li>
+  <li style="animation-delay:4.54s">Clues must never contain their own answer.</li>
+  <li style="animation-delay:4.91s">Do one task at a time. Do not refactor unrelated files.</li>
+  <li style="animation-delay:5.26s">extractor.py already exists. Do not rewrite it.</li>
+  <li style="animation-delay:5.60s">Run tests with <code>python -m unittest discover tests</code>. Never use pytest.</li>
+ </ul></div>
+  <div class="p" style="animation-delay:6.20s"><h2>Hook + MCP</h2><div class="kv"><i>hook:</i> Run tests on save<br><i>when:</i> placer.py or verifier.py saved<br><i>runs:</i> python -m unittest discover tests<br><br><i>mcp tool:</i> is_real_symbol</div></div>
+ </div>
+</div>
+
+<div class="note">Everything above is taken from the project's .kiro folder.</div>
+</body></html>
